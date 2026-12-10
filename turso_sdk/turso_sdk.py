@@ -53,7 +53,7 @@ class QueryBuilder:
     def execute(self):
         sql = self._sql
         if self._wheres:
-            sql += " WHERE "
+            sql += " WHERE " # pyright: ignore
             sql += " AND ".join(self._wheres)
 
         cur = self._conn.execute(sql, tuple(self._args))
